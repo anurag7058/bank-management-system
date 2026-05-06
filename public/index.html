@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium National Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+
+<!-- LOGIN PAGE -->
+<div id="login-page" class="page active">
+  <div class="login-bg">
+    <div class="login-orb orb-1"></div>
+    <div class="login-orb orb-2"></div>
+    <div class="login-orb orb-3"></div>
+  </div>
+  <div class="login-container">
+    <div class="login-brand">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="30,4 56,20 56,40 30,56 4,40 4,20" stroke="var(--gold)" stroke-width="1.5" fill="none"/>
+          <polygon points="30,12 49,23 49,37 30,48 11,37 11,23" stroke="var(--gold)" stroke-width="0.8" fill="none" opacity="0.5"/>
+          <text x="30" y="35" text-anchor="middle" font-family="Cormorant Garamond" font-size="18" font-weight="600" fill="var(--gold)">P</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="bank-name">Premium National Bank</h1>
+        <p class="bank-tagline">Private Banking · Est. 1947</p>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <h2 class="login-title">Secure Sign In</h2>
+      <p class="login-subtitle">Access the banking management portal</p>
+
+      <div id="login-error" class="alert alert-error hidden"></div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="admin@pnb.com" class="form-input"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <input type="password" id="login-password" placeholder="••••••••" class="form-input"/>
+          <button class="eye-btn" onclick="togglePassword()">👁</button>
+        </div>
+      </div>
+      <button class="btn-primary btn-full" onclick="handleLogin()">
+        <span>Sign In to Portal</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p class="login-hint">Default: admin@pnb.com / admin123</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-page" class="page hidden">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-emblem-sm">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,3 37,13 37,27 20,37 3,27 3,13" stroke="var(--gold)" stroke-width="1.5" fill="none"/>
+            <text x="20" y="25" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" font-weight="700" fill="var(--gold)">P</text>
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-bank-name">Premium National</div>
+          <div class="sidebar-bank-sub">Banking Suite</div>
+        </div>
+      </div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard">
+        <span class="nav-icon">◈</span><span class="nav-text">Dashboard</span>
+      </a>
+
+      <div class="nav-section-label">Clients</div>
+      <a class="nav-item" onclick="showPage('clients')" data-page="clients">
+        <span class="nav-icon">◉</span><span class="nav-text">Client Management</span>
+      </a>
+      <a class="nav-item" onclick="showPage('accounts')" data-page="accounts">
+        <span class="nav-icon">◇</span><span class="nav-text">Accounts</span>
+      </a>
+
+      <div class="nav-section-label">Operations</div>
+      <a class="nav-item" onclick="showPage('transactions')" data-page="transactions">
+        <span class="nav-icon">⟷</span><span class="nav-text">Transactions</span>
+      </a>
+      <a class="nav-item" onclick="showPage('loans')" data-page="loans">
+        <span class="nav-icon">◈</span><span class="nav-text">Loan Management</span>
+      </a>
+
+      <div class="nav-section-label">Compliance</div>
+      <a class="nav-item" onclick="showPage('kyc')" data-page="kyc">
+        <span class="nav-icon">◎</span><span class="nav-text">KYC Verification</span>
+      </a>
+      <a class="nav-item" onclick="showPage('cibil')" data-page="cibil">
+        <span class="nav-icon">▣</span><span class="nav-text">CIBIL Score Check</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-details">
+          <div class="user-name" id="sidebar-user-name">Admin</div>
+          <div class="user-role" id="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h2 class="page-title" id="page-title">Dashboard</h2>
+        <div class="breadcrumb" id="breadcrumb">Home / Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+        <div class="notification-badge">
+          <span>🔔</span>
+          <span class="badge" id="notif-badge">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGES -->
+    <div id="content-area">
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard" class="content-page active">
+        <div class="stats-grid">
+          <div class="stat-card gold">
+            <div class="stat-label">Total Clients</div>
+            <div class="stat-value" id="stat-clients">0</div>
+            <div class="stat-icon">◉</div>
+          </div>
+          <div class="stat-card navy">
+            <div class="stat-label">Active Accounts</div>
+            <div class="stat-value" id="stat-accounts">0</div>
+            <div class="stat-icon">◇</div>
+          </div>
+          <div class="stat-card emerald">
+            <div class="stat-label">Total Balance</div>
+            <div class="stat-value" id="stat-balance">₹0</div>
+            <div class="stat-icon">₹</div>
+          </div>
+          <div class="stat-card crimson">
+            <div class="stat-label">Active Loans</div>
+            <div class="stat-value" id="stat-loans">0</div>
+            <div class="stat-icon">◈</div>
+          </div>
+          <div class="stat-card slate">
+            <div class="stat-label">Transactions</div>
+            <div class="stat-value" id="stat-transactions">0</div>
+            <div class="stat-icon">⟷</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-label">Pending KYC</div>
+            <div class="stat-value" id="stat-kyc">0</div>
+            <div class="stat-icon">◎</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="quick-actions">
+              <button class="qa-btn" onclick="showPage('clients'); openAddClientModal()">
+                <span class="qa-icon">+◉</span>
+                <span>Add Client</span>
+              </button>
+              <button class="qa-btn" onclick="showPage('transactions'); switchTab('deposit')">
+                <span class="qa-icon">↑₹</span>
+                <span>Deposit</span>
+              </button>
+              <button class="qa-btn" onclick="showPage('transactions'); switchTab('withdraw')">
+                <span class="qa-icon">↓₹</span>
+                <span>Withdraw</span>
+              </button>
+              <button class="qa-btn" onclick="showPage('loans')">
+                <span class="qa-icon">◈₹</span>
+                <span>New Loan</span>
+              </button>
+              <button class="qa-btn" onclick="showPage('kyc')">
+                <span class="qa-icon">◎✓</span>
+                <span>Verify KYC</span>
+              </button>
+              <button class="qa-btn" onclick="showPage('cibil')">
+                <span class="qa-icon">▣?</span>
+                <span>Check CIBIL</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Financial Overview</h3>
+            </div>
+            <div class="finance-overview">
+              <div class="fo-item">
+                <div class="fo-label">Total Deposits</div>
+                <div class="fo-value credit" id="fo-deposits">₹0</div>
+              </div>
+              <div class="fo-item">
+                <div class="fo-label">Total Withdrawals</div>
+                <div class="fo-value debit" id="fo-withdrawals">₹0</div>
+              </div>
+              <div class="fo-item">
+                <div class="fo-label">Pending Loans</div>
+                <div class="fo-value" id="fo-pending-loans">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card full-width">
+            <div class="card-header">
+              <h3>Recent Transactions</h3>
+              <button class="btn-link" onclick="showPage('transactions')">View All →</button>
+            </div>
+            <div id="recent-transactions">
+              <div class="empty-state">No transactions yet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENTS PAGE -->
+      <div id="page-clients" class="content-page">
+        <div class="page-actions">
+          <div class="search-box">
+            <span class="search-icon">⊕</span>
+            <input type="text" id="client-search" placeholder="Search clients..." oninput="filterClients()" class="search-input"/>
+          </div>
+          <button class="btn-primary" onclick="openAddClientModal()">+ Add Client</button>
+        </div>
+
+        <div class="card">
+          <table class="data-table" id="clients-table">
+            <thead>
+              <tr>
+                <th>Client</th><th>Phone</th><th>Accounts</th>
+                <th>KYC</th><th>CIBIL</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="clients-tbody">
+              <tr><td colspan="7" class="empty-state">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ACCOUNTS PAGE -->
+      <div id="page-accounts" class="content-page">
+        <div class="page-actions">
+          <div class="search-box">
+            <span class="search-icon">⊕</span>
+            <input type="text" id="account-search" placeholder="Search accounts..." oninput="filterAccounts()" class="search-input"/>
+          </div>
+          <button class="btn-primary" onclick="openAddAccountModal()">+ New Account</button>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Account No.</th><th>Client</th><th>Type</th><th>Balance</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="accounts-tbody">
+              <tr><td colspan="6" class="empty-state">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRANSACTIONS PAGE -->
+      <div id="page-transactions" class="content-page">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="deposit" onclick="switchTab('deposit')">💳 Deposit</button>
+          <button class="tab-btn" data-tab="withdraw" onclick="switchTab('withdraw')">💸 Withdraw</button>
+          <button class="tab-btn" data-tab="transfer" onclick="switchTab('transfer')">⟷ Transfer</button>
+          <button class="tab-btn" data-tab="history" onclick="switchTab('history')">📋 History</button>
+        </div>
+
+        <div id="tab-deposit" class="tab-content active">
+          <div class="card form-card">
+            <h3>Cash Deposit</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Select Account</label>
+                <select id="dep-account" class="form-input"><option value="">-- Select Account --</option></select>
+              </div>
+              <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="dep-amount" placeholder="0.00" class="form-input"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" id="dep-desc" placeholder="Cash deposit" class="form-input"/>
+            </div>
+            <button class="btn-primary" onclick="doDeposit()">Confirm Deposit</button>
+          </div>
+        </div>
+
+        <div id="tab-withdraw" class="tab-content">
+          <div class="card form-card">
+            <h3>Cash Withdrawal</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Select Account</label>
+                <select id="wd-account" class="form-input"><option value="">-- Select Account --</option></select>
+              </div>
+              <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="wd-amount" placeholder="0.00" class="form-input"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" id="wd-desc" placeholder="Cash withdrawal" class="form-input"/>
+            </div>
+            <button class="btn-primary" onclick="doWithdraw()">Confirm Withdrawal</button>
+          </div>
+        </div>
+
+        <div id="tab-transfer" class="tab-content">
+          <div class="card form-card">
+            <h3>Fund Transfer</h3>
+            <div class="form-group">
+              <label>From Account</label>
+              <select id="tr-from" class="form-input"><option value="">-- Select Account --</option></select>
+            </div>
+            <div class="form-group">
+              <label>To Account Number</label>
+              <input type="text" id="tr-to" placeholder="PNB1234567890" class="form-input"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="tr-amount" placeholder="0.00" class="form-input"/>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <input type="text" id="tr-desc" placeholder="Fund transfer" class="form-input"/>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="doTransfer()">Execute Transfer</button>
+          </div>
+        </div>
+
+        <div id="tab-history" class="tab-content">
+          <div class="page-actions">
+            <select id="txn-filter-account" class="form-input" onchange="loadAllTransactions()" style="max-width:300px">
+              <option value="">All Accounts</option>
+            </select>
+          </div>
+          <div class="card">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Account</th><th>Client</th><th>Type</th><th>Amount</th><th>Balance After</th><th>Description</th></tr></thead>
+              <tbody id="txn-tbody"><tr><td colspan="7" class="empty-state">No transactions</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOANS PAGE -->
+      <div id="page-loans" class="content-page">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="loan-apply" onclick="switchLoanTab('loan-apply')">Apply Loan</button>
+          <button class="tab-btn" data-tab="loan-list" onclick="switchLoanTab('loan-list'); loadLoans()">All Loans</button>
+        </div>
+
+        <div id="tab-loan-apply" class="tab-content active">
+          <div class="card form-card">
+            <h3>Loan Application</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Client</label>
+                <select id="loan-client" class="form-input"><option value="">-- Select Client --</option></select>
+              </div>
+              <div class="form-group">
+                <label>Loan Type</label>
+                <select id="loan-type" class="form-input">
+                  <option value="personal">Personal Loan</option>
+                  <option value="home">Home Loan</option>
+                  <option value="vehicle">Vehicle Loan</option>
+                  <option value="education">Education Loan</option>
+                  <option value="business">Business Loan</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Loan Amount (₹)</label>
+                <input type="number" id="loan-amount" placeholder="100000" class="form-input" oninput="calcEMI()"/>
+              </div>
+              <div class="form-group">
+                <label>Interest Rate (%)</label>
+                <input type="number" id="loan-rate" placeholder="8.5" step="0.1" class="form-input" oninput="calcEMI()"/>
+              </div>
+              <div class="form-group">
+                <label>Tenure (Months)</label>
+                <input type="number" id="loan-tenure" placeholder="60" class="form-input" oninput="calcEMI()"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Purpose</label>
+              <input type="text" id="loan-purpose" placeholder="Purpose of loan" class="form-input"/>
+            </div>
+            <div class="emi-preview" id="emi-preview" style="display:none">
+              <div class="emi-item"><span>Monthly EMI</span><strong id="emi-val">₹0</strong></div>
+              <div class="emi-item"><span>Total Payable</span><strong id="emi-total">₹0</strong></div>
+              <div class="emi-item"><span>Total Interest</span><strong id="emi-interest">₹0</strong></div>
+            </div>
+            <button class="btn-primary" onclick="applyLoan()">Submit Application</button>
+          </div>
+        </div>
+
+        <div id="tab-loan-list" class="tab-content">
+          <div class="card">
+            <table class="data-table">
+              <thead><tr><th>Client</th><th>Type</th><th>Amount</th><th>EMI</th><th>Rate</th><th>Tenure</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="loans-tbody"><tr><td colspan="8" class="empty-state">No loans</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- KYC PAGE -->
+      <div id="page-kyc" class="content-page">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="kyc-submit" onclick="switchKYCTab('kyc-submit')">Submit KYC</button>
+          <button class="tab-btn" data-tab="kyc-list" onclick="switchKYCTab('kyc-list'); loadKYCList()">KYC Records</button>
+        </div>
+
+        <div id="tab-kyc-submit" class="tab-content active">
+          <div class="card form-card">
+            <h3>KYC Documentation</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Client</label>
+                <select id="kyc-client" class="form-input"><option value="">-- Select Client --</option></select>
+              </div>
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="kyc-dob" class="form-input"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Aadhar Number</label>
+                <input type="text" id="kyc-aadhar" placeholder="1234 5678 9012" class="form-input" maxlength="14"/>
+              </div>
+              <div class="form-group">
+                <label>PAN Number</label>
+                <input type="text" id="kyc-pan" placeholder="ABCDE1234F" class="form-input" maxlength="10"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" id="kyc-address" placeholder="Full residential address" class="form-input"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Income Source</label>
+                <select id="kyc-income-source" class="form-input">
+                  <option value="salary">Salary</option>
+                  <option value="business">Business</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="investment">Investment</option>
+                  <option value="pension">Pension</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Annual Income (₹)</label>
+                <input type="number" id="kyc-income" placeholder="500000" class="form-input"/>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="submitKYC()">Submit KYC</button>
+          </div>
+        </div>
+
+        <div id="tab-kyc-list" class="tab-content">
+          <div class="card">
+            <table class="data-table">
+              <thead><tr><th>Client</th><th>Aadhar</th><th>PAN</th><th>Income</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="kyc-tbody"><tr><td colspan="6" class="empty-state">No KYC records</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CIBIL PAGE -->
+      <div id="page-cibil" class="content-page">
+        <div class="card form-card" style="max-width:600px;margin:0 auto">
+          <h3>CIBIL Score Check</h3>
+          <p class="form-hint">Check the creditworthiness of any client based on their transaction and loan history.</p>
+          <div class="form-group">
+            <label>Select Client</label>
+            <select id="cibil-client" class="form-input"><option value="">-- Select Client --</option></select>
+          </div>
+          <button class="btn-primary" onclick="checkCIBIL()">Check CIBIL Score</button>
+        </div>
+
+        <div id="cibil-result" class="cibil-result-card hidden">
+          <div class="cibil-score-ring">
+            <svg viewBox="0 0 200 200" class="cibil-svg">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="var(--border)" stroke-width="12"/>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="var(--gold)" stroke-width="12"
+                stroke-dasharray="502" stroke-dashoffset="502" id="cibil-circle"
+                stroke-linecap="round" transform="rotate(-90 100 100)"/>
+            </svg>
+            <div class="cibil-score-text">
+              <div class="cibil-num" id="cibil-num">0</div>
+              <div class="cibil-label">CIBIL Score</div>
+            </div>
+          </div>
+          <div class="cibil-details">
+            <div class="cibil-client-name" id="cibil-client-name"></div>
+            <div class="cibil-rating" id="cibil-rating"></div>
+            <div class="cibil-meta">
+              <div class="cibil-meta-item"><span>Total Loans</span><strong id="cibil-loans">0</strong></div>
+              <div class="cibil-meta-item"><span>Transactions</span><strong id="cibil-txns">0</strong></div>
+              <div class="cibil-meta-item"><span>KYC Status</span><strong id="cibil-kyc">—</strong></div>
+            </div>
+            <div class="cibil-gauge-labels">
+              <span class="gauge-poor">Poor (300)</span>
+              <span class="gauge-fair">Fair (550)</span>
+              <span class="gauge-good">Good (650)</span>
+              <span class="gauge-exc">Excellent (750+)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </main>
+</div>
+
+<!-- MODALS -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modal-title">Modal</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
